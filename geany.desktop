@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=geany
+GenericName=Text Editor
+Comment=Editor teks ultra ringan, lokal, tanpa cloud
+Exec="/home/nihongo/Dokumen/Default Project/geany/geany" %f
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=editor;text;kode;geany;
+MimeType=text/plain;text/x-python;application/javascript;text/javascript;text/html;text/css;application/json;text/markdown;text/x-markdown;text/x-c;text/x-c++src;text/x-java;text/x-shellscript;text/xml;application/xml;application/x-yaml;text/yaml;text/x-makefile;text/x-diff;
+StartupNotify=true

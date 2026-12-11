@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# geany — launcher editor teks ultra ringan.
+# Pemakaian:  geany [file|folder]
+# Root editor = folder file tersebut, atau folder kerja saat ini.
+set -euo pipefail
+
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+DIR="$(dirname "$SELF")"
+
+ROOT=""
+FILE=""
+OPEN=""
+
+for arg in "$@"; do
+  if [ -f "$arg" ]; then
+    FILE="$(readlink -f "$arg")"
+  elif [ -d "$arg" ]; then
+    ROOT="$(readlink -f "$arg")"
+  fi
+done
+
+if [ -n "$FILE" ]; then
+  ROOT="$(dirname "$FILE")"
+  OPEN="$(basename "$FILE")"
+elif [ -z "$ROOT" ]; then
+  ROOT="${GEANY_ROOT:-${PWD:-$HOME}}"
+fi
+
+ARGS=(--root "$ROOT" --port "${GEANY_PORT:-0}" --idle "${GEANY_IDLE:-600}")
+[ -n "$OPEN" ] && ARGS+=(--open-file "$OPEN")
+[ -n "${GEANY_NOOPEN:-}" ] && ARGS+=(--no-open)
+
+exec python3 "$DIR/geany.py" "${ARGS[@]}"
